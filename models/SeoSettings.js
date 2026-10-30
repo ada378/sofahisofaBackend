@@ -12,7 +12,7 @@ const seoSettingsSchema = new mongoose.Schema(
     robotsMeta: { type: String, default: "index, follow" },
     // Organization Schema (JSON-LD)
     organizationName: { type: String, default: "Sofa Hi Sofa" },
-    telephone: { type: String, default: "+919810926762" },
+    telephone: { type: String, default: "+917800001198" },
     address: {
       streetAddress: { type: String, default: "Khasra Number 491 - 492 Kisan path Vill : Churahya" },
       addressLocality: { type: String, default: "Lucknow" },
