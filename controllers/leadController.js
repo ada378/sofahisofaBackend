@@ -1,4 +1,5 @@
 import Lead from '../models/Lead.js';
+import { sendLeadNotificationEmail } from '../utils/sendEmail.js';
 
 // @desc    Create new lead
 // @route   POST /api/leads
@@ -30,6 +31,11 @@ export const createLead = async (req, res) => {
       phone,
       source: source || 'popup',
       requirement: requirement || ''
+    });
+
+    // Send email notification in background without blocking lead submission response
+    sendLeadNotificationEmail(lead).catch((mailError) => {
+      console.error('Lead email notification failed:', mailError.message);
     });
 
     res.status(201).json({
